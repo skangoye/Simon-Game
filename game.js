@@ -4,6 +4,7 @@ var greenBtn = $(".green");
 var redBtn = $(".red");
 var blueBtn = $(".blue");
 var yellowBtn = $(".yellow");
+var startBtn = $(".start");
 var soundFolder = "./sounds/";
 var buttons = [redBtn, greenBtn, blueBtn, yellowBtn];
 var btnSounds = ["red.mp3", "green.mp3", "blue.mp3", "yellow.mp3"];
@@ -18,17 +19,31 @@ userSeq = [];
 
 body.on("keypress", function(){
   if(gameStatus.started === false){
-    startNewSequence(gameSeq, gameStatus, buttons, h1);
+    setTimeout(()=>{
+      startNewSequence(gameSeq, gameStatus, buttons, h1);
+    }, 1000);
     gameStatus.started = true;
     gameStatus.over = false;
   }
-  else {
+});
 
+startBtn.click(function(){
+  if(gameStatus.started === false){
+    gameStatus.started = true;
+    gameStatus.over = false;
+    startBtn.addClass("hide");
+    setTimeout(()=>{
+      startNewSequence(gameSeq, gameStatus, buttons, h1);
+    }, 1000);
   }
 });
 
+function handleGameStart(){
+
+}
+
 redBtn.click(function(event){
-  console.log(event.target);
+  console.log(event);
   console.log(redBtn);
   animObject(redBtn, "pressed", 100);
   playSound(soundFolder + "red.mp3");
@@ -85,10 +100,6 @@ yellowBtn.click(function(){
   }
 });
 
-function onButtonPress(){
-
-}
-
 function playSound(soundLink){
   var audio = new Audio(soundLink);
   if (audio !== null){
@@ -105,7 +116,7 @@ function animObject(object, animationClass, timeInMs){
 
 function gameOver(animObj, textObj){
   animObject(animObj, "game-over", 100);
-  textObj.text("Game Over, Press Any Key to Restart");
+  textObj.text("Perdu! Ton score est " + gameStatus.level);
   playSound(soundFolder + "wrong.mp3");
   //reset game control variables
   gameStatus.started = false;
@@ -114,6 +125,8 @@ function gameOver(animObj, textObj){
   //reset the sequence arrays
   gameSeq.length = 0;
   userSeq.length = 0;
+  //show the start button
+  startBtn.removeClass("hide");
 }
 
 function startNewSequence(gameSequence, gameStatus, buttons, textObj){
